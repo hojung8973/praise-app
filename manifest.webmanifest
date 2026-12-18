@@ -1,0 +1,19 @@
+{
+  "name": "찬양팀 52주 나눔 · 제자의 길, 예배의 사람",
+  "short_name": "찬양팀 나눔",
+  "description": "2027 찬양팀 주일 52주 말씀 나눔지",
+  "lang": "ko",
+  "id": "./",
+  "start_url": "./#week",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c2333",
+  "theme_color": "#1c2333",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

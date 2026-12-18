@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>찬양팀 52주 나눔</title>
+<meta name="claude:search" content="교회 찬양팀이 2027년 한 해 동안 주일마다 함께 읽는 52주 말씀 나눔지를 휴대폰 앱으로 옮긴 페이지입니다. 이번 주 본문, 말씀 묵상, 말씀 열쇠, 하나님의 성품, 나눔 질문과 기도를 주차별로 보고, 나의 한 줄 고백을 적어 모아 볼 수 있습니다. 짙은 남색 표지와 분기별 색 띠를 쓴 묵상집, 큐티 앱 같은 모습입니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161c29" media="(prefers-color-scheme: dark)">
+<meta name="description" content="찬양팀 주일 나눔 · 제자의 길, 예배의 사람 · 52주 말씀 나눔지">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="찬양팀 나눔">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f6f4ef,#141a26);
+  --card:light-dark(#ffffff,#1d2434);
+  --soft:light-dark(#eceef5,#232b3d);
+  --ink:light-dark(#1b2130,#e9e6df);
+  --mute:light-dark(#5d6474,#a3a9b6);
+  --line:light-dark(#dedbd3,#2e3648);
+  --cover:#1c2333;
+  --peach:#f2b49b;
+  --rust:light-dark(#b9542c,#f2b49b);
+  --q:#2d3b6a;
+  --serif:"Gowun Batang","Noto Serif KR",serif;
+  --sans:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --tabh:64px;
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[data-q="1"]{--q:#2d3b6a}[data-q="2"]{--q:#7a4e16}[data-q="3"]{--q:#22547f}[data-q="4"]{--q:#523873}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px) + 16px);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{text-wrap:balance;margin:0;line-height:1.2}
+p{text-wrap:pretty;margin:0 0 .9em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding-inline:max(18px,env(safe-area-inset-left,0px)) max(18px,env(safe-area-inset-right,0px))}
+
+/* cover */
+.cover{background:var(--cover);color:#f4efe6;padding-top:calc(env(safe-area-inset-top,0px) + 28px)}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);height:4px}
+.bars i:nth-child(1){background:#3b4c86}.bars i:nth-child(2){background:#a26a20}.bars i:nth-child(3){background:#2f6ea6}.bars i:nth-child(4){background:#6e4c99}
+.eyebrow{font-size:13px;color:#b8bccb;display:flex;justify-content:space-between;gap:12px}
+.cover h1{font-family:var(--serif);font-weight:700;font-size:clamp(36px,10vw,52px);line-height:1.12;margin:22px 0 6px}
+.cover .lede{color:#cfd2dc;margin:0 0 22px}
+.staff{display:block;width:100%;height:56px;margin:4px 0 22px}
+.now{display:block;text-decoration:none;background:#f6f4ef;color:#1b2130;border-radius:18px;padding:20px 20px 18px;margin-bottom:-36px;position:relative;box-shadow:0 10px 30px #0004}
+.now small{color:#8a4a2c;font-weight:700;font-size:13px}
+.now .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.now h2{font-family:var(--serif);font-size:28px;margin:6px 0 4px}
+.now .num{font-family:var(--serif);font-size:54px;line-height:.9;color:#c9cede}
+.now .meta{color:#5d6474;font-size:14px}
+.now .go{display:inline-block;margin-top:14px;background:#1c2333;color:#fff;border-radius:999px;padding:9px 18px;font-size:15px}
+
+/* flow */
+section{padding-block:28px}
+.h{font-size:13px;font-weight:700;color:var(--rust);margin-bottom:10px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
+.flow div{border-top:3px solid var(--ink);padding-top:8px;font-size:13px;line-height:1.4;color:var(--mute)}
+.flow b{display:block;font-family:var(--serif);font-size:22px;color:var(--ink);font-weight:400}
+.rules{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.rules span{background:var(--soft);border-radius:999px;padding:5px 12px;font-size:13px}
+
+/* list */
+.qtr{margin-top:22px}
+.qhead{border-bottom:3px solid var(--q);padding-bottom:8px;margin-bottom:4px}
+.qhead small{color:var(--q);font-weight:700;font-size:13px;filter:light-dark(none,brightness(1.9))}
+.qhead h3{font-family:var(--serif);font-size:22px;margin-top:2px}
+.qhead p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.part{font-size:13px;color:var(--mute);margin:14px 0 2px;font-weight:500}
+.wk{display:grid;grid-template-columns:2.2em 3.6em 1fr auto;align-items:center;gap:8px;min-height:48px;padding:6px 2px;border-bottom:1px solid var(--line);text-decoration:none}
+.wk .n{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.wk .d{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.wk .t{font-weight:500}
+.wk .tag{font-size:12px;background:light-dark(#fbe3d8,#4a2e25);color:light-dark(#8a3e1f,#f6c7b3);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.wk.on{background:light-dark(#fff6f1,#2a2430);border-radius:10px}
+.wk .ok{color:var(--rust);font-size:12px}
+.search{width:100%;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);min-height:48px}
+
+/* week */
+.whead{background:var(--q);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 16px);padding-bottom:26px;position:relative;overflow:hidden}
+.whead .top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#dfe3f0}
+.back{background:#ffffff22;border:0;border-radius:999px;min-height:40px;padding:0 14px;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
+.whead .pt{color:var(--peach);font-size:13px;font-weight:700;margin-top:18px}
+.whead h1{font-family:var(--serif);font-size:clamp(32px,9vw,46px);margin:4px 0 6px;max-width:80%}
+.whead .sub{color:#e3e6f0}
+.whead .big{position:absolute;right:16px;bottom:-14px;font-family:var(--serif);font-size:120px;line-height:1;color:#ffffff26;pointer-events:none}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px 16px;margin-top:-14px;position:relative;font-family:var(--serif);font-size:18px;line-height:1.85}
+.quote::before{content:"“";position:absolute;left:12px;top:-6px;font-size:48px;color:var(--rust)}
+.quote cite{display:block;text-align:right;font-family:var(--sans);font-style:normal;font-weight:700;font-size:14px;color:var(--q);margin-top:8px;filter:light-dark(none,brightness(2))}
+.blk{margin-top:30px}
+.blk>h2{display:flex;align-items:center;gap:10px;font-size:17px;margin-bottom:12px}
+.blk>h2 i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--q);color:#fff;font-size:12px;filter:light-dark(none,brightness(1.5))}
+.key{background:var(--soft);border-radius:16px;padding:18px 18px 8px}
+.key .w{font-family:var(--serif);font-size:26px;font-weight:700}
+.key .o{color:var(--mute);margin-left:6px;font-family:var(--serif);font-size:16px}
+.char{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.char .tag{display:inline-block;background:var(--q);color:#fff;border-radius:999px;font-size:12px;padding:2px 10px;filter:light-dark(none,brightness(1.5))}
+.char h3{font-family:var(--serif);font-size:22px;margin:8px 0 10px}
+.char .v{font-family:var(--serif);font-weight:700;color:var(--q);filter:light-dark(none,brightness(2));margin-bottom:8px}
+.conf{border:2px solid var(--rust);border-radius:16px;padding:16px}
+.conf label{display:block;color:var(--mute);font-size:15px;margin-bottom:8px}
+.conf textarea{width:100%;min-height:96px;font-size:17px;font-family:var(--serif);line-height:1.7;border:0;border-bottom:1px dashed var(--line);background:transparent;resize:vertical;padding:4px 0;field-sizing:content}
+.conf textarea:focus-visible{outline:none;border-bottom-color:var(--rust)}
+.saved{font-size:12px;color:var(--mute);min-height:1.4em;margin-top:6px}
+.qs{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.qs li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.qs b{color:var(--q);margin-right:6px;filter:light-dark(none,brightness(2))}
+.pray{font-family:var(--serif);font-size:17px;line-height:1.9}
+.hold{background:var(--soft);border-radius:14px;padding:16px;margin-top:30px}
+.hold small{display:block;color:var(--rust);font-weight:700;font-size:13px}
+.hold p{font-family:var(--serif);font-weight:700;font-size:18px;margin:4px 0 0}
+.leader{display:flex;gap:10px;align-items:center;margin-top:18px;font-size:14px;color:var(--mute)}
+.leader input{flex:1;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-height:44px}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:34px 0 8px}
+.pager a{display:block;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:48px;background:var(--card)}
+.pager a small{display:block;color:var(--mute);font-size:12px}
+.pager a:last-child{text-align:right}
+.pager span{visibility:hidden}
+
+/* mine */
+.pagehead{padding-top:calc(env(safe-area-inset-top,0px) + 26px)}
+.pagehead h1{font-family:var(--serif);font-size:32px}
+.mine{display:grid;gap:12px;margin-top:18px}
+.mine a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--q);border-radius:12px;padding:12px 14px}
+.mine small{color:var(--mute);font-size:13px}
+.mine p{font-family:var(--serif);margin:4px 0 0;white-space:pre-wrap}
+.empty{color:var(--mute);background:var(--soft);border-radius:14px;padding:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:999px;padding:0 18px;border:1px solid var(--line);background:var(--card);text-decoration:none}
+.btn.pri{background:var(--cover);color:#fff;border-color:var(--cover)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+
+/* install */
+.install{background:var(--soft);border-radius:16px;padding:16px 18px;margin-top:8px}
+.install h3{font-size:16px;margin-bottom:6px}
+.install ol{margin:6px 0 0;padding-left:1.3em;color:var(--mute);font-size:15px}
+@media (display-mode:standalone){.install{display:none}}
+
+/* tabbar */
+nav.tabs{position:fixed;inset-inline:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
+nav.tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--tabh);text-decoration:none;font-size:12px;color:var(--mute)}
+nav.tabs a[aria-current=page]{color:var(--ink);font-weight:700}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}main{animation:fade .25s ease}@keyframes fade{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<main id="app"><div class="wrap" style="padding-top:40px">불러오는 중…</div></main>
+<nav class="tabs" aria-label="메뉴">
+  <a href="#home" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>목록</a>
+  <a href="#week" data-tab="week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>이번 주</a>
+  <a href="#mine" data-tab="mine"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></svg>나의 고백</a>
+</nav>
+<script>
+{
+const app = document.getElementById('app');
+const KEY = 'praise2027:';
+const store = {
+  get(k){ try { return localStorage.getItem(KEY + k) || '' } catch { return mem[k] || '' } },
+  set(k, v){ mem[k] = v; try { v ? localStorage.setItem(KEY + k, v) : localStorage.removeItem(KEY + k) } catch {} }
+};
+const mem = window.claude?.hot?.data?.mem || {};
+window.claude?.hot?.snapshot?.(() => ({ mem }));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const FLOW = [['3′','본문을 함께 소리 내어 읽기'],['4′','인도자가 묵상과 말씀 열쇠 읽기'],['1′','조용히 한 줄 고백 쓰기'],['5′','질문 하나를 골라 함께 나누기'],['2′','함께 기도하고 연습 시작']];
+const RULES = ['끝까지 듣고, 조언보다 공감으로 답합니다','여기서 나눈 이야기는 여기에 둡니다','말하기 어려운 날은 ‘패스’해도 괜찮습니다'];
+let D, W = [];
+
+const md = s => { const [y, m, d] = s.split('-').map(Number); return `${m}. ${d}` };
+const qOf = w => Math.ceil(w.n / 13);
+const partOf = w => D.quarters.flatMap(q => q.parts).find(p => +p.no === w.part);
+function localToday(){ const t = new Date(); return `${t.getFullYear()}-${pad(t.getMonth()+1)}-${pad(t.getDate())}` }
+function currentWeek(){
+  const t = localToday();
+  return W.find(w => w.date >= t) || W[W.length - 1];
+}
+function nowLabel(w){
+  const t = localToday();
+  if (w.date === t) return '오늘 주일';
+  if (t < W[0].date) return '첫 주일';
+  if (t > W[W.length-1].date) return '마지막 주일';
+  return '이번 주일';
+}
+
+function home(){
+  const cw = currentWeek();
+  const q = qOf(cw);
+  app.innerHTML = `
+  <div class="cover"><div class="bars"><i></i><i></i><i></i><i></i></div>
+   <div class="wrap" style="padding-top:22px">
+    <div class="eyebrow"><span>찬양팀 주일 나눔</span><span>2027</span></div>
+    <h1>제자의 길,<br>예배의 사람</h1>
+    <p class="lede">52주 말씀 나눔지 · 2027. 1. 3 — 12. 26</p>
+    <svg class="staff" viewBox="0 0 700 56" preserveAspectRatio="none" aria-hidden="true">
+      ${[8,18,28,38,48].map(y=>`<line x1="0" x2="700" y1="${y}" y2="${y}" stroke="#7d869c" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}
+      ${[[120,38],[255,23],[390,30],[525,16]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="6" fill="#f2b49b"/>`).join('')}
+      <path d="M635 0v56M615 18h40" stroke="#f2b49b" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <a class="now" href="#w${pad(cw.n)}" data-q="${q}">
+      <small>${nowLabel(cw)} · ${md(cw.date)}${cw.day ? ' · ' + esc(cw.day) : ''}</small>
+      <div class="row"><div><h2>${esc(cw.title)}</h2><div class="meta">${esc(cw.ref)}</div></div><div class="num">${pad(cw.n)}</div></div>
+      <span class="go">나눔 열기</span>
+    </a>
+   </div>
+  </div>
+  <div class="wrap" style="padding-top:56px">
+   <section style="padding-top:0">
+    <div class="h">15분 나눔 흐름</div>
+    <div class="flow">${FLOW.map(([m,t])=>`<div><b>${m}</b>${t}</div>`).join('')}</div>
+    <div class="rules">${RULES.map(r=>`<span>${r}</span>`).join('')}</div>
+    <div class="install" id="install">
+      <h3>휴대폰 홈 화면에 추가하기</h3>
+      <ol><li>아이폰: Safari 아래쪽 공유 버튼 → ‘홈 화면에 추가’</li><li>안드로이드: Chrome 오른쪽 위 ⋮ → ‘홈 화면에 추가’ 또는 ‘앱 설치’</li></ol>
+      <div class="tools" id="installBtnWrap" hidden><button class="btn pri" id="installBtn" type="button">앱 설치</button></div>
+    </div>
+   </section>
+   <section style="padding-top:4px">
+    <input class="search" id="q" type="search" placeholder="제목, 본문, 성품으로 찾기" aria-label="주차 검색" autocomplete="off">
+    <div id="list">${list('')}</div>
+   </section>
+  </div>`;
+  const qi = document.getElementById('q');
+  qi.value = mem.search || '';
+  if (qi.value) document.getElementById('list').innerHTML = list(qi.value);
+  qi.addEventListener('input', () => { mem.search = qi.value; document.getElementById('list').innerHTML = list(qi.value) });
+  setupInstall();
+}
+
+function list(term){
+  const cw = currentWeek();
+  const t = term.trim();
+  const hit = w => !t || [w.title, w.ref, w.sub, w.char.name, w.char.tag, w.key.word, w.day, md(w.date)].join(' ').includes(t);
+  const out = D.quarters.map((q, i) => {
+    const ws = W.slice(i*13, i*13+13).filter(hit);
+    if (!ws.length) return '';
+    let lastPart = 0;
+    return `<div class="qtr" data-q="${i+1}">
+      <div class="qhead"><small>${['1–3월','4–6월','7–9월','10–12월'][i]}</small><h3>${esc(q.title)}</h3>${t ? '' : `<p>${esc(q.intro)}</p>`}</div>
+      ${ws.map(w => {
+        let ph = '';
+        if (w.part !== lastPart){ lastPart = w.part; const p = partOf(w); ph = `<div class="part">PART ${w.part} · ${esc(p?.name)}</div>` }
+        const done = store.get('c:' + pad(w.n)).trim();
+        return ph + `<a class="wk${w.n === cw.n ? ' on' : ''}" href="#w${pad(w.n)}"><span class="n">${pad(w.n)}</span><span class="d">${md(w.date)}</span><span class="t">${esc(w.title)}</span>${w.day ? `<span class="tag">${esc(w.day.replace(/ ?주일$/,''))}</span>` : done ? '<span class="ok">고백 ✓</span>' : '<span></span>'}</a>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+  return out || '<p class="empty" style="margin-top:16px">찾는 주차가 없습니다.</p>';
+}
+
+function week(n){
+  const w = W[n-1]; if (!w) return home();
+  const q = qOf(w); const p = partOf(w);
+  const prev = W[n-2], next = W[n];
+  const k = pad(n);
+  app.innerHTML = `
+  <div data-q="${q}">
+   <header class="whead"><div class="wrap">
+    <div class="top"><a class="back" href="#home">← 목록</a><span>${w.date.slice(0,4)}. ${md(w.date)} ${w.day ? esc(w.day) : '주일'}</span></div>
+    <div class="pt">PART ${w.part} · ${esc(p?.name)}</div>
+    <h1>${esc(w.title)}</h1>
+    <div class="sub">${esc(w.sub)}</div>
+   </div><div class="big" aria-hidden="true">${k}</div></header>
+   <div class="wrap">
+    <blockquote class="quote" style="margin-inline:0">${esc(w.quote)}<cite>${esc(w.ref)}</cite></blockquote>
+    <div class="leader"><label for="l${k}">인도자</label><input id="l${k}" autocomplete="off" placeholder="이름" value="${esc(store.get('l:'+k))}"></div>
+
+    <div class="blk"><h2><i>01</i>말씀 묵상</h2>${w.med.map(t=>`<p>${esc(t)}</p>`).join('')}</div>
+
+    <div class="blk"><h2><i>✦</i>말씀 열쇠</h2>
+     <div class="key"><p><span class="w">${esc(w.key.word)}</span><span class="o" lang="${/[\u0590-\u05FF]/.test(w.key.orig)?'he':/[\u0370-\u03FF\u1F00-\u1FFF]/.test(w.key.orig)?'el':'ko'}">${esc(w.key.orig)}</span></p><p>${esc(w.key.text)}</p></div></div>
+
+    <div class="blk"><h2><i>✎</i>나의 한 줄 고백</h2>
+     <div class="conf"><label for="c${k}">${esc(w.confess)}</label>
+      <textarea id="c${k}" rows="3" placeholder="여기에 적어 보세요">${esc(store.get('c:'+k))}</textarea>
+      <div class="saved" id="s${k}" aria-live="polite"></div></div></div>
+
+    <div class="blk"><h2><i>02</i>하나님의 성품</h2>
+     <div class="char"><span class="tag">${esc(w.char.tag)}</span><h3>${esc(w.char.name)}</h3><div class="v">${esc(w.char.verse)}</div><p style="margin:0">${esc(w.char.text)}</p></div></div>
+
+    <div class="blk"><h2><i>03</i>함께 나눌 질문</h2><ol class="qs">${w.questions.map((t,i)=>`<li><b>Q${i+1}</b>${esc(t)}</li>`).join('')}</ol></div>
+
+    <div class="blk"><h2><i>04</i>함께 드리는 기도</h2><p class="pray">${esc(w.prayer)}</p></div>
+
+    <div class="hold"><small>이번 주 붙들 한 구절</small><p>${esc(w.hold)}</p></div>
+
+    <nav class="pager" aria-label="이전·다음 주">
+     ${prev ? `<a href="#w${pad(prev.n)}"><small>← ${md(prev.date)}</small>${esc(prev.title)}</a>` : '<span></span>'}
+     ${next ? `<a href="#w${pad(next.n)}"><small>${md(next.date)} →</small>${esc(next.title)}</a>` : '<span></span>'}
+    </nav>
+   </div>
+  </div>`;
+  const ta = document.getElementById('c'+k), sv = document.getElementById('s'+k), li = document.getElementById('l'+k);
+  if (mem['c:'+k] != null && !ta.value) ta.value = mem['c:'+k];
+  let tm;
+  ta.addEventListener('input', () => { store.set('c:'+k, ta.value); clearTimeout(tm); sv.textContent = ''; tm = setTimeout(()=> sv.textContent = '이 휴대폰에 저장됨', 400) });
+  li.addEventListener('input', () => store.set('l:'+k, li.value));
+}
+
+function mine(){
+  const items = W.map(w => [w, store.get('c:'+pad(w.n)).trim()]).filter(([,c]) => c);
+  app.innerHTML = `<div class="wrap pagehead">
+   <div class="h">매주 한 줄씩 쌓이는</div><h1>나의 한 줄 고백</h1>
+   <p style="color:var(--mute);margin-top:8px">${items.length} / 52주 · 고백은 이 휴대폰에만 저장되고 다른 사람에게 보이지 않습니다.</p>
+   ${items.length ? `<div class="tools"><button class="btn pri" id="copy" type="button">모두 복사</button></div>
+   <div class="mine">${items.map(([w,c])=>`<a href="#w${pad(w.n)}" data-q="${qOf(w)}"><small>${pad(w.n)} · ${md(w.date)} · ${esc(w.title)}</small><p>${esc(c)}</p></a>`).join('')}</div>`
+   : `<p class="empty" style="margin-top:18px">아직 적은 고백이 없습니다. 각 주의 ‘나의 한 줄 고백’ 칸에 적으면 여기에 모입니다.</p>`}
+   <p class="note">성경 본문은 개역한글판입니다.</p>
+  </div>`;
+  const cp = document.getElementById('copy');
+  cp?.addEventListener('click', async () => {
+    const txt = items.map(([w,c]) => `${pad(w.n)}. ${w.title} (${md(w.date)})\n${c}`).join('\n\n');
+    try { await navigator.clipboard.writeText(txt); cp.textContent = '복사했습니다' } catch { cp.textContent = '복사할 수 없습니다' }
+  });
+}
+
+let deferred = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; setupInstall() });
+function setupInstall(){
+  const wrap = document.getElementById('installBtnWrap'); if (!wrap) return;
+  wrap.hidden = !deferred;
+  document.getElementById('installBtn').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; wrap.hidden = true };
+}
+
+function route(){
+  const h = location.hash.slice(1);
+  let tab = 'home';
+  const m = h.match(/^w(\d\d)$/);
+  if (m) { week(+m[1]); tab = +m[1] === currentWeek().n ? 'week' : '' }
+  else if (h === 'week') { location.replace('#w' + pad(currentWeek().n)); return }
+  else if (h === 'mine') { mine(); tab = 'mine' }
+  else home();
+  document.querySelectorAll('nav.tabs a').forEach(a => { if (a.dataset.tab === tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current') });
+  window.scrollTo(0, 0);
+}
+
+fetch('data.json').then(r => r.json()).then(d => {
+  D = d; W = d.weeks;
+  addEventListener('hashchange', route);
+  route();
+}).catch(() => { app.innerHTML = '<div class="wrap" style="padding-top:40px"><p class="empty">나눔지를 불러오지 못했습니다. 인터넷에 연결한 뒤 다시 열어 주세요.</p></div>' });
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+}
+</script>
+</body>
+</html>
